@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메리 포토부스 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ff5d73;--green:#4caf7a;--cream:#fff7ec;--ink:#5a3b2e;--pink:#ffd6dc;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Jua',-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);overflow:hidden;
+ background:radial-gradient(circle at 20% 10%,#ffe9ef 0,transparent 40%),radial-gradient(circle at 90% 90%,#e3f6ea 0,transparent 45%),#fff3e6;}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-20px;color:#fff;text-shadow:0 0 4px #f3c6cf;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.app{position:relative;z-index:1;height:100vh;display:grid;grid-template-columns:1fr 320px;gap:22px;padding:22px 26px}
+header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-size:38px;color:var(--red);text-shadow:3px 3px 0 #fff,5px 5px 0 #ffc2cb;letter-spacing:1px}
+.logo span{color:var(--green)}
+.lights{display:flex;gap:14px}
+.lights b{width:14px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:blink 1.2s infinite alternate}
+.lights b:nth-child(4n+1){background:#ff5d73}.lights b:nth-child(4n+2){background:#ffd166;animation-delay:.3s}
+.lights b:nth-child(4n+3){background:#4caf7a;animation-delay:.6s}.lights b:nth-child(4n){background:#6ec6ff;animation-delay:.9s}
+@keyframes blink{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1);box-shadow:0 0 12px currentColor}}
+.app{grid-template-rows:56px 1fr}
+.stage{position:relative;background:#fff;border-radius:34px;padding:16px;box-shadow:0 10px 0 #ffc2cb,0 20px 40px rgba(255,93,115,.18);min-height:0;display:flex}
+.screen{position:relative;flex:1;border-radius:24px;overflow:hidden;background:#2b1d18;display:flex;align-items:center;justify-content:center}
+video{width:100%;height:100%;object-fit:cover}
+video.mirror{transform:scaleX(-1)}
+.frameguide{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.frameguide div{height:92%;aspect-ratio:4/3;border:3px dashed rgba(255,255,255,.55);border-radius:18px}
+.deco{position:absolute;font-size:44px;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
+.d1{top:-18px;left:-14px;transform:rotate(-15deg)}.d2{top:-20px;right:-10px;transform:rotate(12deg)}
+.d3{bottom:-16px;left:30px}.d4{bottom:-18px;right:36px;transform:rotate(8deg)}
+.count{position:absolute;font-size:220px;color:#fff;-webkit-text-stroke:6px var(--red);text-shadow:0 8px 0 rgba(0,0,0,.2);pointer-events:none}
+.count.pop{animation:pop .9s ease-out}
+@keyframes pop{0%{transform:scale(1.6);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(.8);opacity:.2}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .4s}
+.flash.on{opacity:1;transition:none}
+.badge{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.9);padding:7px 14px;border-radius:999px;font-size:15px}
+.dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.dots span{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.5);border:2px solid #fff}
+.dots span.done{background:var(--red)}
+.empty{position:absolute;color:#ffe;text-align:center;font-size:22px;line-height:1.6;padding:20px}
+.side{background:var(--cream);border-radius:30px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 0 #cfe9d8;overflow:auto;min-height:0}
+.label{font-size:15px;margin-bottom:6px}
+select,input[type=text]{width:100%;font-family:inherit;font-size:16px;padding:10px 12px;border-radius:14px;border:2px solid #f3d9c9;background:#fff;color:var(--ink);outline:none}
+input[type=text]:focus,select:focus{border-color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:inherit;font-size:15px;padding:7px 12px;border-radius:999px;border:2px solid #f3d9c9;background:#fff;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.swatch{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #f3d9c9;cursor:pointer}
+.swatch.on{box-shadow:0 0 0 3px var(--ink)}
+.go{margin-top:auto;font-family:inherit;font-size:28px;color:#fff;background:var(--red);border:0;border-radius:22px;padding:18px;cursor:pointer;box-shadow:0 7px 0 #d9435a;transition:transform .1s}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 #d9435a}
+.go:disabled{opacity:.6}
+.hint{font-size:13px;text-align:center;opacity:.65}
+.row{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.row input{width:18px;height:18px;accent-color:var(--red)}
+.result{position:fixed;inset:0;z-index:5;background:rgba(90,59,46,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;gap:36px}
+.result.show{display:flex}
+.result img{max-height:90vh;max-width:50vw;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.35);animation:drop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes drop{from{transform:translateY(-60px) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+.rbox{background:#fff;border-radius:28px;padding:26px;width:280px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.rbox h2{font-size:30px;color:var(--red)}
+.btn{font-family:inherit;font-size:20px;border:0;border-radius:16px;padding:14px;cursor:pointer}
+.btn.save{background:var(--green);color:#fff;box-shadow:0 5px 0 #3a8c61}
+.btn.again{background:var(--pink);color:var(--ink);box-shadow:0 5px 0 #f3b3be}
+.gallery{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.gallery img{height:70px;border-radius:6px;cursor:pointer;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="app">
+  <header>
+    <div class="logo">메리 <span>포토부스</span> 🎅</div>
+    <div class="lights"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  </header>
+  <div class="stage">
+    <div class="screen">
+      <video id="v" autoplay playsinline muted class="mirror"></video>
+      <div class="empty" id="empty">📷 카메라를 연결하고<br>권한을 허용해 주세요!</div>
+      <div class="frameguide"><div></div></div>
+      <div class="badge" id="badge">카메라 찾는 중…</div>
+      <div class="dots" id="dots"></div>
+      <div class="count" id="count"></div>
+      <div class="flash" id="flash"></div>
+    </div>
+    <div class="deco d1">🎀</div><div class="deco d2">⭐</div><div class="deco d3">🎁</div><div class="deco d4">🦌</div>
+  </div>
+  <aside class="side">
+    <div><div class="label">📷 카메라</div><select id="cam"></select></div>
+    <div><div class="label">✏️ 프레임 문구</div><input type="text" id="title" value="Merry Christmas" maxlength="22"></div>
+    <div><div class="label">💌 아래 문구</div><input type="text" id="caption" placeholder="비우면 오늘 날짜" maxlength="30"></div>
+    <div><div class="label">🎞️ 컷 수</div>
+      <div class="chips" data-k="shots"><button class="chip on" data-v="4">4컷</button><button class="chip" data-v="2">2컷</button><button class="chip" data-v="1">1컷</button></div></div>
+    <div><div class="label">⏱️ 카운트다운</div>
+      <div class="chips" data-k="secs"><button class="chip" data-v="3">3초</button><button class="chip on" data-v="5">5초</button><button class="chip" data-v="7">7초</button></div></div>
+    <div><div class="label">🎨 프레임</div>
+      <div class="chips" data-k="theme" style="gap:10px">
+        <div class="swatch on" data-v="pink" style="background:#ffd6dc"></div>
+        <div class="swatch" data-v="red" style="background:#ff5d73"></div>
+        <div class="swatch" data-v="green" style="background:#4caf7a"></div>
+        <div class="swatch" data-v="cream" style="background:#fff7ec"></div>
+        <div class="swatch" data-v="night" style="background:#2c3e66"></div>
+      </div></div>
+    <label class="row"><input type="checkbox" id="mirror" checked>거울 모드</label>
+    <label class="row"><input type="checkbox" id="autosave" checked>찍으면 자동 저장</label>
+    <div><div class="label">🖼️ 오늘 찍은 사진</div><div class="gallery" id="gallery"></div></div>
+    <button class="go" id="go">📸 찰칵!</button>
+    <div class="hint">스페이스바를 눌러도 시작돼요</div>
+  </aside>
+</div>
+
+<div class="result" id="result">
+  <img id="out" alt="">
+  <div class="rbox">
+    <h2>완성! 🎉</h2>
+    <div id="savedMsg" style="font-size:15px;opacity:.7"></div>
+    <button class="btn save" id="dl">💾 저장하기</button>
+    <button class="btn again" id="again">🔁 다시 찍기</button>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const v=$('v'),camSel=$('cam'),badge=$('badge'),countEl=$('count'),flash=$('flash'),goBtn=$('go');
+let stream=null,busy=false,lastUrl=null;
+const opt={shots:4,secs:5,theme:'pink'};
+const THEMES={
+ pink:{bg:'#ffd6dc',fg:'#ff5d73',sub:'#5a3b2e',border:'#fff',deco:['🎀','⭐','🎄','💗']},
+ red:{bg:'#ff5d73',fg:'#fff',sub:'#fff',border:'#fff',deco:['🎅','⭐','🎁','❄️']},
+ green:{bg:'#4caf7a',fg:'#fff',sub:'#fff7ec',border:'#fff',deco:['🎄','⭐','🔔','❄️']},
+ cream:{bg:'#fff7ec',fg:'#e2475f',sub:'#4caf7a',border:'#fff',deco:['🍪','🥛','🎄','⭐']},
+ night:{bg:'#2c3e66',fg:'#ffe08a',sub:'#fff',border:'#fff',deco:['🌙','⭐','❄️','🦌']},
+};
+
+// snow
+const snow=$('snow');
+for(let i=0;i<34;i++){const s=document.createElement('i');s.textContent=['❄','✦','•'][i%3];
+ s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*16)+'px';
+ s.style.animationDuration=(8+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';s.style.opacity=.5+Math.random()*.5;snow.appendChild(s);}
+
+document.querySelectorAll('[data-k]').forEach(g=>g.addEventListener('click',e=>{
+ const b=e.target.closest('[data-v]');if(!b||busy)return;
+ g.querySelectorAll('[data-v]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const k=g.dataset.k;opt[k]=k==='theme'?b.dataset.v:+b.dataset.v;drawDots(0);
+}));
+
+function drawDots(done){$('dots').innerHTML=Array.from({length:opt.shots},(_,i)=>`<span class="${i<done?'done':''}"></span>`).join('');}
+drawDots(0);
+
+async function listCams(){
+ try{const t=await navigator.mediaDevices.getUserMedia({video:true});t.getTracks().forEach(x=>x.stop());}
+ catch(e){badge.textContent='카메라 권한이 필요해요';return;}
+ const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+ const prev=camSel.value;camSel.innerHTML='';
+ devs.forEach((d,i)=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||('카메라 '+(i+1));camSel.appendChild(o);});
+ const ext=devs.find(d=>!/facetime|built-in|내장/i.test(d.label));
+ camSel.value=devs.some(d=>d.deviceId===prev)?prev:(ext?ext.deviceId:devs[0]?.deviceId);
+ startCam();
+}
+async function startCam(){
+ if(stream)stream.getTracks().forEach(t=>t.stop());
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:camSel.value},width:{ideal:3840},height:{ideal:2160}},audio:false});
+  v.srcObject=stream;await v.play();$('empty').style.display='none';
+  const s=stream.getVideoTracks()[0].getSettings();
+  badge.textContent='🟢 '+(camSel.selectedOptions[0]?.textContent||'')+' · '+s.width+'×'+s.height;
+ }catch(e){badge.textContent='카메라를 열 수 없어요 ('+e.name+')';}
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+function grab(){
+ const vw=v.videoWidth,vh=v.videoHeight,ratio=4/3;let sw=vw,sh=vw/ratio;if(sh>vh){sh=vh;sw=vh*ratio;}
+ const c=document.createElement('canvas');c.width=Math.round(sw);c.height=Math.round(sh);
+ const x=c.getContext('2d');if($('mirror').checked){x.translate(c.width,0);x.scale(-1,1);}
+ x.drawImage(v,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,c.width,c.height);return c;
+}
+function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath();}
+function compose(shots){
+ const t=THEMES[opt.theme],n=shots.length;
+ const title=$('title').value,caption=$('caption').value||new Date().toLocaleDateString('ko-KR');
+ const W=1200,pad=60,gap=34,pw=W-pad*2,ph=Math.round(pw*3/4),top=200,bottom=230;
+ const H=top+n*ph+(n-1)*gap+bottom;
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle=t.bg;x.fillRect(0,0,W,H);
+ x.fillStyle='#fff';x.globalAlpha=.35;
+ for(let i=0;i<120;i++){x.beginPath();x.arc(Math.random()*W,Math.random()*H,Math.random()*6+2,0,7);x.fill();}
+ x.globalAlpha=1;x.textAlign='center';x.textBaseline='middle';
+ x.font='90px Jua, sans-serif';x.lineWidth=14;x.strokeStyle=t.border;x.lineJoin='round';
+ x.strokeText(title,W/2,top/2+10);x.fillStyle=t.fg;x.fillText(title,W/2,top/2+10);
+ shots.forEach((s,i)=>{const y=top+i*(ph+gap);
+  x.fillStyle=t.border;rr(x,pad-10,y-10,pw+20,ph+20,34);x.fill();
+  x.save();rr(x,pad,y,pw,ph,26);x.clip();x.drawImage(s,pad,y,pw,ph);x.restore();
+  x.font='64px serif';x.fillText(t.deco[i%4],i%2?pad+pw-10:pad+10,y+10);
+ });
+ const by=H-bottom;
+ x.font='70px serif';x.fillText(t.deco.join(' '),W/2,by+95);
+ x.fillStyle=t.sub;x.font='46px Gaegu, Jua, sans-serif';x.fillText(caption,W/2,by+178);
+ return c;
+}
+function save(){
+ if(!lastUrl)return;const a=document.createElement('a'),d=new Date(),p=n=>String(n).padStart(2,'0');
+ a.download=`merry_${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.jpg`;
+ a.href=lastUrl;a.click();$('savedMsg').textContent='다운로드 폴더에 저장됐어요 ✨';
+}
+async function shoot(){
+ if(busy||!stream)return;busy=true;goBtn.disabled=true;$('result').classList.remove('show');$('savedMsg').textContent='';
+ const shots=[];drawDots(0);
+ for(let i=0;i<opt.shots;i++){
+  for(let s=opt.secs;s>0;s--){countEl.textContent=s;countEl.classList.remove('pop');void countEl.offsetWidth;countEl.classList.add('pop');await sleep(1000);}
+  countEl.textContent='';shots.push(grab());
+  flash.classList.add('on');await sleep(90);flash.classList.remove('on');drawDots(i+1);await sleep(800);
+ }
+ const c=compose(shots);lastUrl=c.toDataURL('image/jpeg',.93);$('out').src=lastUrl;
+ const th=document.createElement('img');th.src=lastUrl;const u=lastUrl;th.onclick=()=>{lastUrl=u;$('out').src=u;$('savedMsg').textContent='';$('result').classList.add('show');};
+ $('gallery').prepend(th);
+ $('result').classList.add('show');if($('autosave').checked)save();
+ busy=false;goBtn.disabled=false;
+}
+camSel.onchange=startCam;
+$('mirror').onchange=e=>v.classList.toggle('mirror',e.target.checked);
+goBtn.onclick=shoot;$('dl').onclick=save;$('again').onclick=()=>$('result').classList.remove('show');
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT'&&e.target.type==='text')return;
+ if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if($('result').classList.contains('show'))$('result').classList.remove('show');else shoot();}
+ if(e.code==='Escape')$('result').classList.remove('show');
+});
+navigator.mediaDevices?.addEventListener?.('devicechange',listCams);
+document.fonts?.ready.then(()=>{});
+listCams();
+</script>
+</body>
+</html>
